@@ -19,10 +19,10 @@ class GameTest {
     void createGame_WithEmptyCars_ThrowsException() {
         // given
         List<Car> emptyCars = Collections.emptyList();
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
         // when & then
-        assertThatThrownBy(() -> Game.of(emptyCars, moveRule))
+        assertThatThrownBy(() -> Game.of(emptyCars, thresholdBasedMoveRule))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 목록이 비어 있습니다.");
     }
@@ -32,10 +32,10 @@ class GameTest {
     void createGame_WithNullCars_ThrowsException() {
         // given
         List<Car> nullCars = null;
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
         // when & then
-        assertThatThrownBy(() -> Game.of(nullCars, moveRule))
+        assertThatThrownBy(() -> Game.of(nullCars, thresholdBasedMoveRule))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 목록이 비어 있습니다.");
     }
@@ -45,10 +45,10 @@ class GameTest {
     void createGame_WithValidInput_CreatesGame() {
         // given
         List<Car> cars = Arrays.asList(Car.of("car1"), Car.of("car2"));
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
         // when
-        Game game = Game.of(cars, moveRule);
+        Game game = Game.of(cars, thresholdBasedMoveRule);
 
         // then
         assertThat(game).isNotNull();
@@ -60,9 +60,9 @@ class GameTest {
     void playRound_MovesCarsByRule() {
         // given
         List<Car> cars = Arrays.asList(Car.of("car1"), Car.of("car2"));
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
-        Game game = Game.of(cars, moveRule);
+        Game game = Game.of(cars, thresholdBasedMoveRule);
         NumberGenerator numberGenerator = () -> 5; // 항상 이동하는 조건
 
         // when
@@ -78,9 +78,9 @@ class GameTest {
     void recordSnapShot_AddsCurrentStateToHistory() {
         // given
         List<Car> cars = Arrays.asList(Car.of("car1"), Car.of("car2"));
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
-        Game game = Game.of(cars, moveRule);
+        Game game = Game.of(cars, thresholdBasedMoveRule);
 
         // 자동차 위치 변경
         NumberGenerator numberGenerator = () -> 5;
@@ -104,8 +104,8 @@ class GameTest {
     void multipleRounds_RecordsAllSnapshots() {
         // given
         List<Car> cars = Arrays.asList(Car.of("car1"), Car.of("car2"));
-        MoveRule moveRule = MoveRule.ofDefault();
-        Game game = Game.of(cars, moveRule);
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
+        Game game = Game.of(cars, thresholdBasedMoveRule);
 
         // 첫 번째 라운드
         NumberGenerator moveGenerator = () -> 5;
@@ -144,8 +144,8 @@ class GameTest {
         Car car2 = Car.of("car2");
         Car car3 = Car.of("car3");
         List<Car> cars = Arrays.asList(car1, car2, car3);
-        MoveRule moveRule = MoveRule.ofDefault();
-        Game game = Game.of(cars, moveRule);
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
+        Game game = Game.of(cars, thresholdBasedMoveRule);
 
         // car1과 car3는 2번 이동, car2는 1번 이동
         NumberGenerator gen1 = () -> 5;
@@ -174,9 +174,9 @@ class GameTest {
     void winnerNameList_WhenAllTied_ReturnsAllNames() {
         // given
         List<Car> cars = Arrays.asList(Car.of("car1"), Car.of("car2"), Car.of("car3"));
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
-        Game game = Game.of(cars, moveRule);
+        Game game = Game.of(cars, thresholdBasedMoveRule);
 
         // 모든 자동차가 같은 거리 이동
         NumberGenerator generator = () -> 5;
@@ -195,9 +195,9 @@ class GameTest {
     void getHistory_ReturnsImmutableCopy() {
         // given
         List<Car> cars = Arrays.asList(Car.of("car1"), Car.of("car2"));
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
-        Game game = Game.of(cars, moveRule);
+        Game game = Game.of(cars, thresholdBasedMoveRule);
 
         // 스냅샷 기록
         game.playRound(() -> 5);
@@ -216,9 +216,9 @@ class GameTest {
     void playRound_WhenCarDoesNotMove_PositionRemainsSame() {
         // given
         List<Car> cars = Arrays.asList(Car.of("car1"), Car.of("car2"));
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
-        Game game = Game.of(cars, moveRule);
+        Game game = Game.of(cars, thresholdBasedMoveRule);
         NumberGenerator numberGenerator = () -> 3; // 항상 이동하지 않는 조건
 
         // when

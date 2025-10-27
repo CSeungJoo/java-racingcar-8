@@ -3,7 +3,7 @@ package racingcar.domain.car;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.domain.common.NumberGenerator;
-import racingcar.domain.game.MoveRule;
+import racingcar.domain.game.ThresholdBasedMoveRule;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
@@ -14,17 +14,17 @@ class CarSnapshotTest {
     void createFromCar() {
         // given
         NumberGenerator numberGenerator = () -> 4;
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
         Car car = Car.of("테스트카");
 
         // when
-        car.tryMove(numberGenerator, moveRule);
-        car.tryMove(numberGenerator, moveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
 
         CarSnapshot snapshot = CarSnapshot.from(car);
 
-        car.tryMove(numberGenerator, moveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
 
         // then
         assertThat(snapshot.getName()).isEqualTo("테스트카");
@@ -36,16 +36,16 @@ class CarSnapshotTest {
     void progressDisplaysCorrectly() {
         // given
         NumberGenerator numberGenerator = () -> 4;
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
         Car car = Car.of("테스트카");
 
         // when
-        car.tryMove(numberGenerator, moveRule);
-        car.tryMove(numberGenerator, moveRule);
-        car.tryMove(numberGenerator, moveRule);
-        car.tryMove(numberGenerator, moveRule);
-        car.tryMove(numberGenerator, moveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
 
         CarSnapshot snapshot = CarSnapshot.from(car);
 

@@ -4,6 +4,7 @@ import racingcar.application.service.car.CarService;
 import racingcar.domain.car.Car;
 import racingcar.domain.game.Game;
 import racingcar.domain.game.MoveRule;
+import racingcar.domain.game.ThresholdBasedMoveRule;
 import racingcar.infrastructure.GameRandom;
 
 import java.util.List;
@@ -67,9 +68,9 @@ public class GameService {
      * @return 모든 라운드가 완료된 최종 Game 객체
      */
     public Game gameStart(List<String> carNameList, int attemptCount) {
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
-        Game game = create(carNameList, moveRule);
+        Game game = create(carNameList, thresholdBasedMoveRule);
 
         game = gameStart(game, attemptCount);
 

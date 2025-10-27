@@ -2,6 +2,7 @@ package racingcar.domain.car;
 
 import racingcar.domain.common.NumberGenerator;
 import racingcar.domain.game.MoveRule;
+import racingcar.domain.game.ThresholdBasedMoveRule;
 
 public class Car {
     private final String name;

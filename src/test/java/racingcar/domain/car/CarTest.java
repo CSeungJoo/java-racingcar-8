@@ -3,7 +3,7 @@ package racingcar.domain.car;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.domain.common.NumberGenerator;
-import racingcar.domain.game.MoveRule;
+import racingcar.domain.game.ThresholdBasedMoveRule;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -29,10 +29,10 @@ class CarTest {
         // given
         Car car = Car.of("테스트카");
         NumberGenerator numberGenerator = () -> 4;
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
         // when
-        car.tryMove(numberGenerator, moveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
 
         // then
         assertThat(car.getPosition()).isEqualTo(1);
@@ -44,10 +44,10 @@ class CarTest {
         // given
         Car car = Car.of("테스트카");
         NumberGenerator numberGenerator = () -> 3;
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
         // when
-        car.tryMove(numberGenerator, moveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
 
         // then
         assertThat(car.getPosition()).isEqualTo(0);
@@ -66,16 +66,16 @@ class CarTest {
                 return count % 2 == 0 ? 3 : 5;
             }
         };
-        MoveRule moveRule = MoveRule.ofDefault();
+        ThresholdBasedMoveRule thresholdBasedMoveRule = ThresholdBasedMoveRule.ofDefault();
 
         // 첫 번째 시도: 이동 성공
-        car.tryMove(numberGenerator, moveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
 
         // 두 번째 시도: 이동 실패
-        car.tryMove(numberGenerator, moveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
 
         // 세 번째 시도: 이동 성공
-        car.tryMove(numberGenerator, moveRule);
+        car.tryMove(numberGenerator, thresholdBasedMoveRule);
 
         // then
         assertThat(car.getPosition()).isEqualTo(2);
